@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>生日快乐 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #ffebf2 0%, #fff0f6 50%, #ffe8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255, 107, 157, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 70% 80%, rgba(255, 182, 193, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 218, 185, 0.15) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .float-heart {
+            position: fixed;
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatHeart 4s infinite ease-in-out;
+        }
+
+        .float-heart::before, .float-heart::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .float-heart::before { top: -8px; left: 0; }
+        .float-heart::after { top: 0; left: -8px; }
+
+        @keyframes floatHeart {
+            0% { opacity: 0; transform: translateY(100vh) rotate(-45deg) scale(0.5); }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { opacity: 0; transform: translateY(-100px) rotate(-45deg) scale(1.1); }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 99;
+            animation: sparkle 2s infinite ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .emoji-decoration {
+            font-size: 72px;
+            margin-bottom: 16px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff4d8d;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #ff8fab;
+            opacity: 0.9;
+        }
+
+        .music-player {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .cover {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+        }
+
+        .song-info {
+            flex: 1;
+        }
+
+        .song-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .song-artist {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .progress-container {
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #ffe4f0;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d, #ff8fab);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #ccc;
+            margin-top: 6px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .control-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: #f5f5f5;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: #ffe4f0;
+        }
+
+        .control-btn.play-btn {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 16px rgba(255, 107, 157, 0.4);
+        }
+
+        .control-btn.play-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 24px rgba(255, 107, 157, 0.6);
+        }
+
+        .music-wave {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+            margin-top: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .music-wave.show {
+            opacity: 1;
+        }
+
+        .wave-bar {
+            width: 3px;
+            height: 8px;
+            background: linear-gradient(180deg, #ff6b9d, #ff8fab);
+            border-radius: 2px;
+            animation: wave 0.5s infinite ease-in-out;
+        }
+
+        .wave-bar:nth-child(1) { animation-delay: 0s; }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 100% { height: 8px; }
+            50% { height: 20px; }
+        }
+
+        .song-list {
+            display: none;
+        }
+
+        .carousel-section {
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+
+        .carousel-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ff4d8d;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .carousel-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.4));
+            padding: 60px 20px 20px;
+            color: white;
+        }
+
+        .carousel-caption {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 12px;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: white;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .like-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .like-btn {
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .like-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .like-btn.liked {
+            animation: likeBounce 0.4s ease;
+        }
+
+        @keyframes likeBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+        }
+
+        .like-count {
+            font-size: 14px;
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+
+        .photos-section {
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ff4d8d;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .grid-item {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(255, 107, 157, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(255, 107, 157, 0.2);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .grid-item.large {
+            grid-column: span 2;
+            aspect-ratio: 2;
+        }
+
+        .grid-item.large img {
+            object-fit: cover;
+        }
+
+        .wish-section {
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b9d, #ff8fab);
+        }
+
+        .wish-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(255, 107, 157, 0.2);
+        }
+
+        .wish-card.expanded {
+            padding-bottom: 40px;
+        }
+
+        .wish-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .wish-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .wish-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .wish-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            text-align: center;
+        }
+
+        .wish-content span {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ff4d8d;
+        }
+
+        .wish-extra {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #ffe4f0;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #777;
+            text-align: center;
+            display: none;
+        }
+
+        .wish-card.expanded .wish-extra {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            animation: fadeInUp 0.8s ease-out 0.9s both;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: #ff8fab;
+            margin-bottom: 12px;
+        }
+
+        .love-sign {
+            font-size: 28px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 60px;
+            border: 2px solid #ff8fab;
+            border-radius: 20px;
+            z-index: 100;
+            animation: scrollHint 2s infinite;
+            opacity: 0.6;
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #ff8fab;
+            border-radius: 50%;
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes scrollHint {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes scrollDot {
+            0% { top: 10px; opacity: 1; }
+            100% { top: 40px; opacity: 0; }
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .ripple {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.3);
+            transform: translate(-50%, -50%);
+            animation: rippleEffect 0.6s ease-out forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes rippleEffect {
+            0% { width: 0; height: 0; opacity: 1; }
+            100% { width: 300px; height: 300px; opacity: 0; }
+        }
+
+        .click-heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 2000;
+            animation: clickHeartFloat 1s ease-out forwards;
+        }
+
+        @keyframes clickHeartFloat {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -150%) scale(1.5); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 16px; }
+            .header { padding: 20px 10px; }
+            .title { font-size: 28px; }
+            .emoji-decoration { font-size: 64px; }
+            .carousel-slide img { height: 260px; }
+            .cover { width: 60px; height: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="emoji-decoration">🎂</div>
+            <h1 class="title">生日快乐</h1>
+            <p class="subtitle">送给最特别的你 ❤️</p>
+        </div>
+
+        <div class="music-player">
+            <div class="player-header">
+                <div class="cover" id="musicCover">🎵</div>
+                <div class="song-info">
+                    <div class="song-title" id="songTitle">点击播放音乐</div>
+                    <div class="song-artist" id="songArtist">开启美好时光</div>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="control-btn" id="prevBtn">⏮</button>
+                <button class="control-btn play-btn" id="playBtn">▶</button>
+                <button class="control-btn" id="nextBtn">⏭</button>
+            </div>
+            <div class="music-wave" id="musicWave">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+        </div>
+
+        <div class="carousel-section">
+            <div class="carousel-title">📷 美好瞬间</div>
+            <div class="carousel-container">
+                <div class="carousel" id="carousel"></div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevSlide">‹</button>
+                    <button class="carousel-btn" id="nextSlide">›</button>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+
+        <div class="like-section">
+            <div class="like-btn" id="carouselLikeBtn">🤍</div>
+            <div class="like-count" id="carouselLikeCount">0</div>
+        </div>
+
+        <div class="photos-section">
+            <div class="section-title">🖼️ 更多照片</div>
+            <div class="photo-grid" id="photoGrid"></div>
+        </div>
+
+        <div class="wish-section">
+            <div class="wish-card" id="wishCard">
+                <div class="wish-header">
+                    <div class="wish-icon">💌</div>
+                    <div class="wish-title">生日祝福</div>
+                </div>
+                <div class="wish-content">
+                    <span>王艺凝，生日快乐！</span><br>
+                    没头脑女士，在2026年7月10日迎来24岁<br>
+                    愿你度过这美好的一天，<br>
+                    永远爱你！
+                </div>
+                <div class="wish-extra">
+                    这是我为你准备的祝福，<br>
+                    希望你喜欢这份祝福，<br>
+                    愿我们的友谊天长地久 ❤️
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text">送给特别的你</p>
+            <div class="love-sign">❤️</div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <div class="modal" id="imageModal">
+        <button class="modal-close" id="modalClose">×</button>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const songs = [
+            { title: "一笑倾城", artist: "汪苏泷", url: "songs/song1.mp3" },
+            { title: "沦陷", artist: "JuggShots", url: "songs/song2.mp3" },
+            { title: "野狗骨头", artist: "梁思奇", url: "songs/song3.mp3" }
+        ];
+
+        const photos = [
+            { url: "photos/ning1.jpg", caption: "王艺凝" },
+            { url: "photos/ning2.jpg", caption: "呆呆豚" },
+            { url: "photos/ning3.jpg", caption: "没头脑女士" },
+            { url: "photos/ning4.jpg", caption: "派小星" },
+            { url: "photos/ning5.jpg", caption: "小凝" }
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let audio = new Audio();
+        let currentSlideIndex = 0;
+        let slideInterval;
+
+        const musicCover = document.getElementById('musicCover');
+        const songTitle = document.getElementById('songTitle');
+        const songArtist = document.getElementById('songArtist');
+        const progressBar = document.getElementById('progressBar');
+        const progress = document.getElementById('progress');
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentTime = document.getElementById('currentTime');
+        const duration = document.getElementById('duration');
+        const musicWave = document.getElementById('musicWave');
+        const carousel = document.getElementById('carousel');
+        const carouselDots = document.getElementById('carouselDots');
+        const prevSlide = document.getElementById('prevSlide');
+        const nextSlide = document.getElementById('nextSlide');
+        const photoGrid = document.getElementById('photoGrid');
+        const imageModal = document.getElementById('imageModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalClose = document.getElementById('modalClose');
+        const carouselLikeBtn = document.getElementById('carouselLikeBtn');
+        const carouselLikeCount = document.getElementById('carouselLikeCount');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        const wishCard = document.getElementById('wishCard');
+
+        function loadSong() {
+            const song = songs[currentSongIndex];
+            audio.src = song.url;
+            songTitle.textContent = song.title;
+            songArtist.textContent = song.artist;
+            musicCover.textContent = ['🎵', '🎶', '🎹'][currentSongIndex % 3];
+        }
+
+        function playSong() {
+            audio.play().then(() => {
+                isPlaying = true;
+                playBtn.textContent = '⏸';
+                musicWave.classList.add('show');
+            }).catch(() => {
+                isPlaying = false;
+                playBtn.textContent = '▶';
+                musicWave.classList.remove('show');
+            });
+        }
+
+        function pauseSong() {
+            audio.pause();
+            isPlaying = false;
+            playBtn.textContent = '▶';
+            musicWave.classList.remove('show');
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                pauseSong();
+            } else {
+                if (!audio.src) {
+                    loadSong();
+                }
+                playSong();
+            }
+        }
+
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            loadSong();
+            if (isPlaying) {
+                playSong();
+            }
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            loadSong();
+            if (isPlaying) {
+                playSong();
+            }
+        }
+
+        function updateProgress() {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progress.style.width = percent + '%';
+                currentTime.textContent = formatTime(audio.currentTime);
+                duration.textContent = formatTime(audio.duration);
+            }
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function seekTo(e) {
+            const rect = progressBar.getBoundingClientRect();
+            const percent = (e.clientX - rect.left) / rect.width;
+            audio.currentTime = percent * audio.duration;
+        }
+
+        function initCarousel() {
+            photos.forEach((photo, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide' + (index === 0 ? ' active' : '');
+                slide.innerHTML = `
+                    <img src="${photo.url}" alt="${photo.caption}">
+                    <div class="carousel-overlay">
+                        <div class="carousel-caption">${photo.caption}</div>
+                    </div>
+                `;
+                carousel.appendChild(slide);
+
+                const dot = document.createElement('div');
+                dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+                dot.addEventListener('click', () => {
+                    currentSlideIndex = index;
+                    updateSlides();
+                });
+                carouselDots.appendChild(dot);
+            });
+            startSlideShow();
+        }
+
+        function startSlideShow() {
+            stopSlideShow();
+            slideInterval = setInterval(() => {
+                nextSlideIndex();
+            }, 4000);
+        }
+
+        function stopSlideShow() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+                slideInterval = null;
+            }
+        }
+
+        function nextSlideIndex() {
+            currentSlideIndex = (currentSlideIndex + 1) % photos.length;
+            updateSlides();
+        }
+
+        function prevSlideIndex() {
+            currentSlideIndex = (currentSlideIndex - 1 + photos.length) % photos.length;
+            updateSlides();
+        }
+
+        function updateSlides() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlideIndex);
+            });
+            carousel.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlideIndex);
+            });
+        }
+
+        function initPhotoGrid() {
+            photos.forEach((photo, index) => {
+                const gridItem = document.createElement('div');
+                gridItem.className = 'grid-item' + (index === 0 ? ' large' : '');
+                gridItem.innerHTML = `<img src="${photo.url}" alt="${photo.caption}">`;
+                gridItem.addEventListener('click', () => {
+                    openModal(photo.url);
+                });
+                photoGrid.appendChild(gridItem);
+            });
+        }
+
+        function openModal(url) {
+            modalContent.innerHTML = `<img src="${url}" alt="">`;
+            imageModal.classList.add('show');
+        }
+
+        function closeModal() {
+            imageModal.classList.remove('show');
+        }
+
+        function createFloatingHearts() {
+            const container = document.body;
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'float-heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function createSparkles() {
+            const container = document.body;
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        function initLikeButton() {
+            let liked = false;
+            let count = 0;
+
+            carouselLikeBtn.addEventListener('click', () => {
+                if (!liked) {
+                    liked = true;
+                    count++;
+                    carouselLikeBtn.textContent = '❤️';
+                    carouselLikeBtn.classList.add('liked');
+                    carouselLikeCount.textContent = count;
+
+                    for (let i = 0; i < 5; i++) {
+                        setTimeout(() => {
+                            const heart = document.createElement('div');
+                            heart.className = 'click-heart';
+                            heart.textContent = '❤️';
+                            heart.style.left = (Math.random() * 60 + 20) + '%';
+                            heart.style.top = (Math.random() * 30 + 20) + '%';
+                            document.body.appendChild(heart);
+                            setTimeout(() => heart.remove(), 1000);
+                        }, i * 100);
+                    }
+                } else {
+                    liked = false;
+                    count--;
+                    carouselLikeBtn.textContent = '🤍';
+                    carouselLikeBtn.classList.remove('liked');
+                    carouselLikeCount.textContent = count;
+                }
+            });
+        }
+
+        function initWishCards() {
+            wishCard.addEventListener('click', () => {
+                wishCard.classList.toggle('expanded');
+            });
+        }
+
+        function initScrollIndicator() {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    scrollIndicator.style.opacity = '0';
+                } else {
+                    scrollIndicator.style.opacity = '0.6';
+                }
+            });
+        }
+
+        function initRippleEffect() {
+            document.addEventListener('click', (e) => {
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple';
+                ripple.style.left = e.clientX + 'px';
+                ripple.style.top = e.clientY + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        }
+
+        function handleClickHeart(e) {
+            if (e.target.closest('.modal') || e.target.closest('.control-btn') || e.target.closest('.carousel-btn') || e.target.closest('.like-btn') || e.target.closest('.wish-card')) {
+                return;
+            }
+
+            const hearts = ['❤️', '💖', '💗', '💕', '💝'];
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        }
+
+        audio.addEventListener('timeupdate', updateProgress);
+        audio.addEventListener('ended', nextSong);
+        playBtn.addEventListener('click', togglePlay);
+        prevBtn.addEventListener('click', prevSong);
+        nextBtn.addEventListener('click', nextSong);
+        progressBar.addEventListener('click', seekTo);
+
+        prevSlide.addEventListener('click', () => {
+            stopSlideShow();
+            prevSlideIndex();
+            startSlideShow();
+        });
+
+        nextSlide.addEventListener('click', () => {
+            stopSlideShow();
+            nextSlideIndex();
+            startSlideShow();
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) closeModal();
+        });
+
+        initCarousel();
+        initPhotoGrid();
+        createFloatingHearts();
+        createSparkles();
+        initLikeButton();
+        initWishCards();
+        initScrollIndicator();
+        initRippleEffect();
+
+        document.addEventListener('click', handleClickHeart);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSong();
+        });
+    </script>
+</body>
+</html>
